@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -98,7 +98,6 @@
 				A548666D853BFE75E6196254 /* TodayVisitsViewModel.swift */,
 				1822C53A71294A8E25DECAE9 /* VisitRowView.swift */,
 			);
-			name = TodayVisits;
 			path = TodayVisits;
 			sourceTree = "<group>";
 		};
@@ -107,7 +106,6 @@
 			children = (
 				C49F01D03165AFBF9EA8A22A /* FieldVisitApp.swift */,
 			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
@@ -116,7 +114,6 @@
 			children = (
 				C21360807013091F6C176F5C /* VisitRepository.swift */,
 			);
-			name = Repositories;
 			path = Repositories;
 			sourceTree = "<group>";
 		};
@@ -126,7 +123,6 @@
 				CE3D8B954531B2C6C8A0455F /* Network */,
 				BC1D0981D960221ADC466FD0 /* Sync */,
 			);
-			name = Services;
 			path = Services;
 			sourceTree = "<group>";
 		};
@@ -136,7 +132,6 @@
 				0379352D38816205CC94AA10 /* TodayVisits */,
 				7893A63AF278B6F3ACED306B /* LogVisit */,
 			);
-			name = Features;
 			path = Features;
 			sourceTree = "<group>";
 		};
@@ -145,7 +140,6 @@
 			children = (
 				B9AFC0ADB0B83D4916BB7D47 /* Assets.xcassets */,
 			);
-			name = Resources;
 			path = Resources;
 			sourceTree = "<group>";
 		};
@@ -155,7 +149,6 @@
 				E96A2D2BA5F44CD26233CB0F /* LogVisitView.swift */,
 				C306609DC070CD5B0B231CF6 /* LogVisitViewModel.swift */,
 			);
-			name = LogVisit;
 			path = LogVisit;
 			sourceTree = "<group>";
 		};
@@ -176,7 +169,6 @@
 				02CF45039B13FE429E777601 /* Visit.swift */,
 				82C8E22DD3A56F8162B64ED7 /* VisitOutcome.swift */,
 			);
-			name = Models;
 			path = Models;
 			sourceTree = "<group>";
 		};
@@ -190,7 +182,6 @@
 				61F13DD525DA0667885E185B /* Services */,
 				69C33591A50C17ADAD3F0448 /* Resources */,
 			);
-			name = FieldVisit;
 			path = FieldVisit;
 			sourceTree = "<group>";
 		};
@@ -209,7 +200,6 @@
 			children = (
 				35ADF851ADABC82CE6252E79 /* SyncService.swift */,
 			);
-			name = Sync;
 			path = Sync;
 			sourceTree = "<group>";
 		};
@@ -218,7 +208,6 @@
 			children = (
 				3986AB49CFA629E57011B270 /* SyncServiceTests.swift */,
 			);
-			name = FieldVisitTests;
 			path = FieldVisitTests;
 			sourceTree = "<group>";
 		};
@@ -227,7 +216,6 @@
 			children = (
 				03BEBDF2E7B5BCC83E30AB88 /* VisitFlowTests.swift */,
 			);
-			name = FieldVisitUITests;
 			path = FieldVisitUITests;
 			sourceTree = "<group>";
 		};
@@ -238,7 +226,6 @@
 				AAC651DBA4B728D4F640165B /* NetworkMonitor.swift */,
 				C6C8BA25E567E5ACD6B8B4A7 /* VisitAPI.swift */,
 			);
-			name = Network;
 			path = Network;
 			sourceTree = "<group>";
 		};
@@ -304,8 +291,9 @@
 		740D8057AC36B32E3704AB80 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 2710;
 			};
 			buildConfigurationList = 5E2D19305CEFC6E0C9C72218 /* Build configuration list for PBXProject "FieldVisit" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -316,8 +304,6 @@
 				Base,
 			);
 			mainGroup = B50F25244E43E61AF223D059;
-			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 820B0942FEEE0B385E4642D3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -418,7 +404,10 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = local.kowshi.FieldVisit;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -460,6 +449,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -490,9 +480,11 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -511,6 +503,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -521,6 +514,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -551,9 +545,11 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -565,6 +561,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -610,7 +607,10 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = local.kowshi.FieldVisit;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
