@@ -19,21 +19,15 @@ Use a Mac with Xcode and an iOS 17 or newer simulator runtime or compatible iPho
 1. Open `FieldVisit.xcodeproj` and select the **FieldVisit** scheme.
 2. **Simulator:** Select an installed iPhone simulator as the run destination. No signing account is required.
    **Physical device:** Connect and trust the iPhone, enable Developer Mode and select it as the destination. In the FieldVisit target’s **Signing & Capabilities**, select your development team and use a unique bundle identifier if required.
-3. If the Run executable is unset, choose **Product → Scheme → Edit Scheme → Run → Info → Executable** and select **FieldVisit.app**.
-4. Press **⌘B** to build or **⌘R** to build and run.
+3. Press **⌘B** to build or **⌘R** to build and run.
 
-For a single terminal command, start exactly one iPhone simulator, then run this from the repository root. It builds the Debug app, installs it and launches it.
+To build, install and launch from the terminal, run this from the repository root:
 
 ```sh
-(
-  set -e
-  derived="$(mktemp -d)"
-  xcodebuild -project FieldVisit.xcodeproj -scheme FieldVisit -configuration Debug \
-    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$derived" build
-  xcrun simctl install booted "$derived/Build/Products/Debug-iphonesimulator/FieldVisit.app"
-  xcrun simctl launch booted local.kowshi.FieldVisit
-)
+scripts/run.sh
 ```
+
+It reuses a booted iPhone simulator or boots the first available one, builds the Debug app into `build/DerivedData` and launches it. To pick a device, pass its name or UDID, for example `scripts/run.sh "iPhone 17 Pro"`.
 
 ## How to use the app
 
